@@ -141,6 +141,12 @@ class AddIncrementCreditLedgerEntryRequestParamsInvoiceSettings(TypedDict, total
     `net_terms` or `custom_due_date`, but not both.
     """
 
+    payment_external_id: Optional[str]
+    """An optional external ID to associate with the payment.
+
+    Only applicable when `mark_as_paid` is true.
+    """
+
     require_successful_payment: bool
     """
     If true, the new credit block will require that the corresponding invoice is
