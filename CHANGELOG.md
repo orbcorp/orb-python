@@ -1,5 +1,12 @@
 # Changelog
 
+## [4.105.0](https://github.com/orbcorp/orb-python/compare/v4.104.0...v4.105.0) (2026-12-04)
+
+
+### Features
+
+* **api:** add optional payment_external_id to add-credits invoice settings ([f3ecd07](https://github.com/orbcorp/orb-python/commit/f3ecd07b718190d28510b8f3b2c68b9d9531c8f6))
+
 ## [4.104.0](https://github.com/orbcorp/orb-python/compare/v4.103.0...v4.104.0) (2026-11-26)
 
 
