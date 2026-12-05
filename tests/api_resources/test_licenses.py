@@ -28,7 +28,7 @@ class TestLicenses:
     @parametrize
     def test_method_create(self, client: Orb) -> None:
         license = client.licenses.create(
-            external_license_id="external_license_id",
+            external_license_id="x",
             license_type_id="license_type_id",
             subscription_id="subscription_id",
         )
@@ -37,7 +37,7 @@ class TestLicenses:
     @parametrize
     def test_method_create_with_all_params(self, client: Orb) -> None:
         license = client.licenses.create(
-            external_license_id="external_license_id",
+            external_license_id="x",
             license_type_id="license_type_id",
             subscription_id="subscription_id",
             end_date=parse_date("2026-01-27"),
@@ -48,7 +48,7 @@ class TestLicenses:
     @parametrize
     def test_raw_response_create(self, client: Orb) -> None:
         response = client.licenses.with_raw_response.create(
-            external_license_id="external_license_id",
+            external_license_id="x",
             license_type_id="license_type_id",
             subscription_id="subscription_id",
         )
@@ -61,7 +61,7 @@ class TestLicenses:
     @parametrize
     def test_streaming_response_create(self, client: Orb) -> None:
         with client.licenses.with_streaming_response.create(
-            external_license_id="external_license_id",
+            external_license_id="x",
             license_type_id="license_type_id",
             subscription_id="subscription_id",
         ) as response:
@@ -255,7 +255,7 @@ class TestAsyncLicenses:
     @parametrize
     async def test_method_create(self, async_client: AsyncOrb) -> None:
         license = await async_client.licenses.create(
-            external_license_id="external_license_id",
+            external_license_id="x",
             license_type_id="license_type_id",
             subscription_id="subscription_id",
         )
@@ -264,7 +264,7 @@ class TestAsyncLicenses:
     @parametrize
     async def test_method_create_with_all_params(self, async_client: AsyncOrb) -> None:
         license = await async_client.licenses.create(
-            external_license_id="external_license_id",
+            external_license_id="x",
             license_type_id="license_type_id",
             subscription_id="subscription_id",
             end_date=parse_date("2026-01-27"),
@@ -275,7 +275,7 @@ class TestAsyncLicenses:
     @parametrize
     async def test_raw_response_create(self, async_client: AsyncOrb) -> None:
         response = await async_client.licenses.with_raw_response.create(
-            external_license_id="external_license_id",
+            external_license_id="x",
             license_type_id="license_type_id",
             subscription_id="subscription_id",
         )
@@ -288,7 +288,7 @@ class TestAsyncLicenses:
     @parametrize
     async def test_streaming_response_create(self, async_client: AsyncOrb) -> None:
         async with async_client.licenses.with_streaming_response.create(
-            external_license_id="external_license_id",
+            external_license_id="x",
             license_type_id="license_type_id",
             subscription_id="subscription_id",
         ) as response:

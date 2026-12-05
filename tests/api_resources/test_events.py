@@ -128,8 +128,8 @@ class TestEvents:
         event = client.events.ingest(
             events=[
                 {
-                    "event_name": "event_name",
-                    "idempotency_key": "idempotency_key",
+                    "event_name": "x",
+                    "idempotency_key": "x",
                     "properties": {"foo": "bar"},
                     "timestamp": parse_datetime("2020-12-09T16:09:53Z"),
                 }
@@ -142,8 +142,8 @@ class TestEvents:
         event = client.events.ingest(
             events=[
                 {
-                    "event_name": "event_name",
-                    "idempotency_key": "idempotency_key",
+                    "event_name": "x",
+                    "idempotency_key": "x",
                     "properties": {"foo": "bar"},
                     "timestamp": parse_datetime("2020-12-09T16:09:53Z"),
                     "customer_id": "customer_id",
@@ -159,8 +159,8 @@ class TestEvents:
         response = client.events.with_raw_response.ingest(
             events=[
                 {
-                    "event_name": "event_name",
-                    "idempotency_key": "idempotency_key",
+                    "event_name": "x",
+                    "idempotency_key": "x",
                     "properties": {"foo": "bar"},
                     "timestamp": parse_datetime("2020-12-09T16:09:53Z"),
                 }
@@ -177,8 +177,8 @@ class TestEvents:
         with client.events.with_streaming_response.ingest(
             events=[
                 {
-                    "event_name": "event_name",
-                    "idempotency_key": "idempotency_key",
+                    "event_name": "x",
+                    "idempotency_key": "x",
                     "properties": {"foo": "bar"},
                     "timestamp": parse_datetime("2020-12-09T16:09:53Z"),
                 }
@@ -343,8 +343,8 @@ class TestAsyncEvents:
         event = await async_client.events.ingest(
             events=[
                 {
-                    "event_name": "event_name",
-                    "idempotency_key": "idempotency_key",
+                    "event_name": "x",
+                    "idempotency_key": "x",
                     "properties": {"foo": "bar"},
                     "timestamp": parse_datetime("2020-12-09T16:09:53Z"),
                 }
@@ -357,8 +357,8 @@ class TestAsyncEvents:
         event = await async_client.events.ingest(
             events=[
                 {
-                    "event_name": "event_name",
-                    "idempotency_key": "idempotency_key",
+                    "event_name": "x",
+                    "idempotency_key": "x",
                     "properties": {"foo": "bar"},
                     "timestamp": parse_datetime("2020-12-09T16:09:53Z"),
                     "customer_id": "customer_id",
@@ -374,8 +374,8 @@ class TestAsyncEvents:
         response = await async_client.events.with_raw_response.ingest(
             events=[
                 {
-                    "event_name": "event_name",
-                    "idempotency_key": "idempotency_key",
+                    "event_name": "x",
+                    "idempotency_key": "x",
                     "properties": {"foo": "bar"},
                     "timestamp": parse_datetime("2020-12-09T16:09:53Z"),
                 }
@@ -392,8 +392,8 @@ class TestAsyncEvents:
         async with async_client.events.with_streaming_response.ingest(
             events=[
                 {
-                    "event_name": "event_name",
-                    "idempotency_key": "idempotency_key",
+                    "event_name": "x",
+                    "idempotency_key": "x",
                     "properties": {"foo": "bar"},
                     "timestamp": parse_datetime("2020-12-09T16:09:53Z"),
                 }
