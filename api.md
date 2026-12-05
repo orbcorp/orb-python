@@ -1016,6 +1016,7 @@ from orb.types import (
     LicenseCreateResponse,
     LicenseRetrieveResponse,
     LicenseListResponse,
+    LicenseBulkSetStateResponse,
     LicenseDeactivateResponse,
     LicenseRetrieveByExternalIDResponse,
 )
@@ -1026,6 +1027,7 @@ Methods:
 - <code title="post /licenses">client.licenses.<a href="./src/orb/resources/licenses/licenses.py">create</a>(\*\*<a href="src/orb/types/license_create_params.py">params</a>) -> <a href="./src/orb/types/license_create_response.py">LicenseCreateResponse</a></code>
 - <code title="get /licenses/{license_id}">client.licenses.<a href="./src/orb/resources/licenses/licenses.py">retrieve</a>(license_id) -> <a href="./src/orb/types/license_retrieve_response.py">LicenseRetrieveResponse</a></code>
 - <code title="get /licenses">client.licenses.<a href="./src/orb/resources/licenses/licenses.py">list</a>(\*\*<a href="src/orb/types/license_list_params.py">params</a>) -> <a href="./src/orb/types/license_list_response.py">SyncPage[LicenseListResponse]</a></code>
+- <code title="post /licenses/bulk">client.licenses.<a href="./src/orb/resources/licenses/licenses.py">bulk_set_state</a>(\*\*<a href="src/orb/types/license_bulk_set_state_params.py">params</a>) -> <a href="./src/orb/types/license_bulk_set_state_response.py">LicenseBulkSetStateResponse</a></code>
 - <code title="post /licenses/{license_id}/deactivate">client.licenses.<a href="./src/orb/resources/licenses/licenses.py">deactivate</a>(license_id, \*\*<a href="src/orb/types/license_deactivate_params.py">params</a>) -> <a href="./src/orb/types/license_deactivate_response.py">LicenseDeactivateResponse</a></code>
 - <code title="get /licenses/external_license_id/{external_license_id}">client.licenses.<a href="./src/orb/resources/licenses/licenses.py">retrieve_by_external_id</a>(external_license_id, \*\*<a href="src/orb/types/license_retrieve_by_external_id_params.py">params</a>) -> <a href="./src/orb/types/license_retrieve_by_external_id_response.py">LicenseRetrieveByExternalIDResponse</a></code>
 
