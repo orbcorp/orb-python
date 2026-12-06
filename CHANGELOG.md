@@ -1,5 +1,13 @@
 # Changelog
 
+## [4.106.0](https://github.com/orbcorp/orb-python/compare/v4.105.0...v4.106.0) (2026-12-06)
+
+
+### Features
+
+* **api:** add bulk endpoint to set license states active or inactive ([bbdb771](https://github.com/orbcorp/orb-python/commit/bbdb771a7e300c255b3dbf7b8adf6268213f2470))
+* **api:** api update ([bbdb771](https://github.com/orbcorp/orb-python/commit/bbdb771a7e300c255b3dbf7b8adf6268213f2470))
+
 ## [4.105.0](https://github.com/orbcorp/orb-python/compare/v4.104.0...v4.105.0) (2026-12-04)
 
 
