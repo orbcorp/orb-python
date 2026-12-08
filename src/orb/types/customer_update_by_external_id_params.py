@@ -287,6 +287,13 @@ class CustomerUpdateByExternalIDParams(TypedDict, total=False):
     | Zimbabwe               | `zw_tin`     | Zimbabwe Tax Identification Number                                                                      |
     """
 
+    tax_ids: Optional[Iterable[CustomerTaxID]]
+    """
+    Every tax ID for a customer that holds more than one, for example a federal and
+    a provincial registration. Replaces all of the customer's tax IDs when sent;
+    can't be sent with `tax_id`.
+    """
+
 
 class PaymentConfigurationPaymentProvider(TypedDict, total=False):
     provider_type: Required[Literal["stripe"]]

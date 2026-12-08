@@ -96,6 +96,13 @@ class TestCustomers:
                 "type": "ad_nrt",
                 "value": "value",
             },
+            tax_ids=[
+                {
+                    "country": "AD",
+                    "type": "ad_nrt",
+                    "value": "value",
+                }
+            ],
             timezone="timezone",
         )
         assert_matches_type(Customer, customer, path=["response"])
@@ -200,6 +207,13 @@ class TestCustomers:
                 "type": "ad_nrt",
                 "value": "value",
             },
+            tax_ids=[
+                {
+                    "country": "AD",
+                    "type": "ad_nrt",
+                    "value": "value",
+                }
+            ],
         )
         assert_matches_type(Customer, customer, path=["response"])
 
@@ -629,6 +643,13 @@ class TestCustomers:
                 "type": "ad_nrt",
                 "value": "value",
             },
+            tax_ids=[
+                {
+                    "country": "AD",
+                    "type": "ad_nrt",
+                    "value": "value",
+                }
+            ],
         )
         assert_matches_type(Customer, customer, path=["response"])
 
@@ -742,6 +763,13 @@ class TestAsyncCustomers:
                 "type": "ad_nrt",
                 "value": "value",
             },
+            tax_ids=[
+                {
+                    "country": "AD",
+                    "type": "ad_nrt",
+                    "value": "value",
+                }
+            ],
             timezone="timezone",
         )
         assert_matches_type(Customer, customer, path=["response"])
@@ -846,6 +874,13 @@ class TestAsyncCustomers:
                 "type": "ad_nrt",
                 "value": "value",
             },
+            tax_ids=[
+                {
+                    "country": "AD",
+                    "type": "ad_nrt",
+                    "value": "value",
+                }
+            ],
         )
         assert_matches_type(Customer, customer, path=["response"])
 
@@ -1287,6 +1322,13 @@ class TestAsyncCustomers:
                 "type": "ad_nrt",
                 "value": "value",
             },
+            tax_ids=[
+                {
+                    "country": "AD",
+                    "type": "ad_nrt",
+                    "value": "value",
+                }
+            ],
         )
         assert_matches_type(Customer, customer, path=["response"])
 

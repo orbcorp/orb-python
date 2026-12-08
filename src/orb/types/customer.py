@@ -368,6 +368,9 @@ class Customer(BaseModel):
     | Zimbabwe               | `zw_tin`     | Zimbabwe Tax Identification Number                                                                      |
     """
 
+    tax_ids: List[CustomerTaxID]
+    """Every tax ID the customer holds. `tax_id` is the first of these by code."""
+
     timezone: str
     """
     A timezone identifier from the IANA timezone database, such as

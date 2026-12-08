@@ -328,6 +328,12 @@ class Invoice(BaseModel):
     | Zimbabwe               | `zw_tin`     | Zimbabwe Tax Identification Number                                                                      |
     """
 
+    customer_tax_ids: List[CustomerTaxID]
+    """Every customer tax ID on the invoice.
+
+    `customer_tax_id` is the first of these by code.
+    """
+
     due_date: Optional[datetime] = None
     """When the invoice payment is due.
 

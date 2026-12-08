@@ -1,6 +1,6 @@
 # File generated from our OpenAPI spec by Stainless. See CONTRIBUTING.md for details.
 
-from typing import Dict, Optional
+from typing import Dict, List, Optional
 from datetime import datetime
 from typing_extensions import Literal
 
@@ -195,6 +195,8 @@ class PropertiesPreviousAttributes(BaseModel):
     | Zambia                 | `zm_tin`     | Zambia Tax Identification Number                                                                        |
     | Zimbabwe               | `zw_tin`     | Zimbabwe Tax Identification Number                                                                      |
     """
+
+    tax_ids: Optional[List[CustomerTaxID]] = None
 
 
 class Properties(BaseModel):

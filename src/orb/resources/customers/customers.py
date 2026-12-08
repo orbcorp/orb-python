@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from typing import Dict, Union, Optional
+from typing import Dict, Union, Iterable, Optional
 from datetime import datetime
 from typing_extensions import Literal
 
@@ -200,6 +200,7 @@ class Customers(SyncAPIResource):
         shipping_address: Optional[AddressInputParam] | Omit = omit,
         tax_configuration: Optional[customer_create_params.TaxConfiguration] | Omit = omit,
         tax_id: Optional[CustomerTaxID] | Omit = omit,
+        tax_ids: Optional[Iterable[CustomerTaxID]] | Omit = omit,
         timezone: Optional[str] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
@@ -420,6 +421,10 @@ class Customers(SyncAPIResource):
               | Zambia                 | `zm_tin`     | Zambia Tax Identification Number                                                                        |
               | Zimbabwe               | `zw_tin`     | Zimbabwe Tax Identification Number                                                                      |
 
+          tax_ids: Every tax ID for a customer that holds more than one, for example a federal and
+              a provincial registration. Replaces all of the customer's tax IDs when sent;
+              can't be sent with `tax_id`.
+
           timezone: A timezone identifier from the IANA timezone database, such as
               `"America/Los_Angeles"`. This defaults to your account's timezone if not set.
               This cannot be changed after customer creation.
@@ -458,6 +463,7 @@ class Customers(SyncAPIResource):
                     "shipping_address": shipping_address,
                     "tax_configuration": tax_configuration,
                     "tax_id": tax_id,
+                    "tax_ids": tax_ids,
                     "timezone": timezone,
                 },
                 customer_create_params.CustomerCreateParams,
@@ -500,6 +506,7 @@ class Customers(SyncAPIResource):
         shipping_address: Optional[AddressInputParam] | Omit = omit,
         tax_configuration: Optional[customer_update_params.TaxConfiguration] | Omit = omit,
         tax_id: Optional[CustomerTaxID] | Omit = omit,
+        tax_ids: Optional[Iterable[CustomerTaxID]] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -722,6 +729,10 @@ class Customers(SyncAPIResource):
               | Zambia                 | `zm_tin`     | Zambia Tax Identification Number                                                                        |
               | Zimbabwe               | `zw_tin`     | Zimbabwe Tax Identification Number                                                                      |
 
+          tax_ids: Every tax ID for a customer that holds more than one, for example a federal and
+              a provincial registration. Replaces all of the customer's tax IDs when sent;
+              can't be sent with `tax_id`.
+
           extra_headers: Send extra headers
 
           extra_query: Add additional query parameters to the request
@@ -759,6 +770,7 @@ class Customers(SyncAPIResource):
                     "shipping_address": shipping_address,
                     "tax_configuration": tax_configuration,
                     "tax_id": tax_id,
+                    "tax_ids": tax_ids,
                 },
                 customer_update_params.CustomerUpdateParams,
             ),
@@ -1218,6 +1230,7 @@ class Customers(SyncAPIResource):
         shipping_address: Optional[AddressInputParam] | Omit = omit,
         tax_configuration: Optional[customer_update_by_external_id_params.TaxConfiguration] | Omit = omit,
         tax_id: Optional[CustomerTaxID] | Omit = omit,
+        tax_ids: Optional[Iterable[CustomerTaxID]] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -1438,6 +1451,10 @@ class Customers(SyncAPIResource):
               | Zambia                 | `zm_tin`     | Zambia Tax Identification Number                                                                        |
               | Zimbabwe               | `zw_tin`     | Zimbabwe Tax Identification Number                                                                      |
 
+          tax_ids: Every tax ID for a customer that holds more than one, for example a federal and
+              a provincial registration. Replaces all of the customer's tax IDs when sent;
+              can't be sent with `tax_id`.
+
           extra_headers: Send extra headers
 
           extra_query: Add additional query parameters to the request
@@ -1475,6 +1492,7 @@ class Customers(SyncAPIResource):
                     "shipping_address": shipping_address,
                     "tax_configuration": tax_configuration,
                     "tax_id": tax_id,
+                    "tax_ids": tax_ids,
                 },
                 customer_update_by_external_id_params.CustomerUpdateByExternalIDParams,
             ),
@@ -1619,6 +1637,7 @@ class AsyncCustomers(AsyncAPIResource):
         shipping_address: Optional[AddressInputParam] | Omit = omit,
         tax_configuration: Optional[customer_create_params.TaxConfiguration] | Omit = omit,
         tax_id: Optional[CustomerTaxID] | Omit = omit,
+        tax_ids: Optional[Iterable[CustomerTaxID]] | Omit = omit,
         timezone: Optional[str] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
@@ -1839,6 +1858,10 @@ class AsyncCustomers(AsyncAPIResource):
               | Zambia                 | `zm_tin`     | Zambia Tax Identification Number                                                                        |
               | Zimbabwe               | `zw_tin`     | Zimbabwe Tax Identification Number                                                                      |
 
+          tax_ids: Every tax ID for a customer that holds more than one, for example a federal and
+              a provincial registration. Replaces all of the customer's tax IDs when sent;
+              can't be sent with `tax_id`.
+
           timezone: A timezone identifier from the IANA timezone database, such as
               `"America/Los_Angeles"`. This defaults to your account's timezone if not set.
               This cannot be changed after customer creation.
@@ -1877,6 +1900,7 @@ class AsyncCustomers(AsyncAPIResource):
                     "shipping_address": shipping_address,
                     "tax_configuration": tax_configuration,
                     "tax_id": tax_id,
+                    "tax_ids": tax_ids,
                     "timezone": timezone,
                 },
                 customer_create_params.CustomerCreateParams,
@@ -1919,6 +1943,7 @@ class AsyncCustomers(AsyncAPIResource):
         shipping_address: Optional[AddressInputParam] | Omit = omit,
         tax_configuration: Optional[customer_update_params.TaxConfiguration] | Omit = omit,
         tax_id: Optional[CustomerTaxID] | Omit = omit,
+        tax_ids: Optional[Iterable[CustomerTaxID]] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -2141,6 +2166,10 @@ class AsyncCustomers(AsyncAPIResource):
               | Zambia                 | `zm_tin`     | Zambia Tax Identification Number                                                                        |
               | Zimbabwe               | `zw_tin`     | Zimbabwe Tax Identification Number                                                                      |
 
+          tax_ids: Every tax ID for a customer that holds more than one, for example a federal and
+              a provincial registration. Replaces all of the customer's tax IDs when sent;
+              can't be sent with `tax_id`.
+
           extra_headers: Send extra headers
 
           extra_query: Add additional query parameters to the request
@@ -2178,6 +2207,7 @@ class AsyncCustomers(AsyncAPIResource):
                     "shipping_address": shipping_address,
                     "tax_configuration": tax_configuration,
                     "tax_id": tax_id,
+                    "tax_ids": tax_ids,
                 },
                 customer_update_params.CustomerUpdateParams,
             ),
@@ -2637,6 +2667,7 @@ class AsyncCustomers(AsyncAPIResource):
         shipping_address: Optional[AddressInputParam] | Omit = omit,
         tax_configuration: Optional[customer_update_by_external_id_params.TaxConfiguration] | Omit = omit,
         tax_id: Optional[CustomerTaxID] | Omit = omit,
+        tax_ids: Optional[Iterable[CustomerTaxID]] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -2857,6 +2888,10 @@ class AsyncCustomers(AsyncAPIResource):
               | Zambia                 | `zm_tin`     | Zambia Tax Identification Number                                                                        |
               | Zimbabwe               | `zw_tin`     | Zimbabwe Tax Identification Number                                                                      |
 
+          tax_ids: Every tax ID for a customer that holds more than one, for example a federal and
+              a provincial registration. Replaces all of the customer's tax IDs when sent;
+              can't be sent with `tax_id`.
+
           extra_headers: Send extra headers
 
           extra_query: Add additional query parameters to the request
@@ -2894,6 +2929,7 @@ class AsyncCustomers(AsyncAPIResource):
                     "shipping_address": shipping_address,
                     "tax_configuration": tax_configuration,
                     "tax_id": tax_id,
+                    "tax_ids": tax_ids,
                 },
                 customer_update_by_external_id_params.CustomerUpdateByExternalIDParams,
             ),
