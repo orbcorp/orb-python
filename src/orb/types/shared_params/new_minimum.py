@@ -52,3 +52,10 @@ class NewMinimum(TypedDict, total=False):
 
     price_type: Optional[Literal["usage", "fixed_in_advance", "fixed_in_arrears", "fixed", "in_arrears"]]
     """If set, only prices of the specified type will have the adjustment applied."""
+
+    prorated: bool
+    """If true, the minimum amount is prorated for partial billing periods.
+
+    If false, the full minimum amount is enforced in every billing period it applies
+    to. Defaults to true.
+    """

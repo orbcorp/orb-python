@@ -57,3 +57,10 @@ class PlanPhaseMinimumAdjustment(BaseModel):
     This adjustment will take the place of the replaced adjustment in plan version
     migrations.
     """
+
+    prorated: Optional[bool] = None
+    """If true, the minimum amount is prorated for partial billing periods.
+
+    If false, the full minimum amount is enforced in every billing period it applies
+    to.
+    """
