@@ -1,5 +1,12 @@
 # Changelog
 
+## [4.108.0](https://github.com/orbcorp/orb-python/compare/v4.107.0...v4.108.0) (2026-12-10)
+
+
+### Features
+
+* **api:** Add prorated option to minimum adjustments ([9104ef5](https://github.com/orbcorp/orb-python/commit/9104ef5a18795e1f03c1ff07e7fa2c17987addf0))
+
 ## [4.107.0](https://github.com/orbcorp/orb-python/compare/v4.106.0...v4.107.0) (2026-12-09)
 
 
