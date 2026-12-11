@@ -1,5 +1,12 @@
 # Changelog
 
+## [4.109.0](https://github.com/orbcorp/orb-python/compare/v4.108.0...v4.109.0) (2026-12-11)
+
+
+### Features
+
+* **api:** add actor field to credit ledger entries ([09651cc](https://github.com/orbcorp/orb-python/commit/09651cc805ce3511aae844b6da9c07d4d86a8fcb))
+
 ## [4.108.0](https://github.com/orbcorp/orb-python/compare/v4.107.0...v4.108.0) (2026-12-10)
 
 
