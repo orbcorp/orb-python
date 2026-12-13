@@ -65,11 +65,15 @@ class WebhookEndpoints(SyncAPIResource):
         webhook events. The secret isn't returned by any other endpoint. An account can
         have at most 20 webhook endpoints by default.
 
+        If `enabled_event_types` is omitted or null, the endpoint is subscribed to every
+        event type available to the account when it's created. Event types Orb adds
+        later aren't sent to it until you add them with the update endpoint.
+
         Args:
           url: The HTTPS URL that Orb sends webhook events to.
 
-          enabled_event_types: The webhook event types to send to this endpoint. If omitted or null, all event
-              types are sent.
+          enabled_event_types: The webhook event types to send to this endpoint. If omitted or null, every
+              event type currently available to the account is sent.
 
           payload_style: The payload style of the webhook events sent to this endpoint. If omitted or
               null, the account's default style is used.
@@ -158,8 +162,8 @@ class WebhookEndpoints(SyncAPIResource):
         This endpoint updates a webhook endpoint's URL or the event types sent to it.
 
         Args:
-          enabled_event_types: The webhook event types to send to this endpoint. Null sends all event types;
-              omit to leave them unchanged.
+          enabled_event_types: The webhook event types to send to this endpoint. Null sends every event type
+              currently available to the account; omit to leave them unchanged.
 
           payload_style: The payload style of the webhook events sent to this endpoint. Applies to events
               created after the change; omit to leave it unchanged.
@@ -424,11 +428,15 @@ class AsyncWebhookEndpoints(AsyncAPIResource):
         webhook events. The secret isn't returned by any other endpoint. An account can
         have at most 20 webhook endpoints by default.
 
+        If `enabled_event_types` is omitted or null, the endpoint is subscribed to every
+        event type available to the account when it's created. Event types Orb adds
+        later aren't sent to it until you add them with the update endpoint.
+
         Args:
           url: The HTTPS URL that Orb sends webhook events to.
 
-          enabled_event_types: The webhook event types to send to this endpoint. If omitted or null, all event
-              types are sent.
+          enabled_event_types: The webhook event types to send to this endpoint. If omitted or null, every
+              event type currently available to the account is sent.
 
           payload_style: The payload style of the webhook events sent to this endpoint. If omitted or
               null, the account's default style is used.
@@ -517,8 +525,8 @@ class AsyncWebhookEndpoints(AsyncAPIResource):
         This endpoint updates a webhook endpoint's URL or the event types sent to it.
 
         Args:
-          enabled_event_types: The webhook event types to send to this endpoint. Null sends all event types;
-              omit to leave them unchanged.
+          enabled_event_types: The webhook event types to send to this endpoint. Null sends every event type
+              currently available to the account; omit to leave them unchanged.
 
           payload_style: The payload style of the webhook events sent to this endpoint. Applies to events
               created after the change; omit to leave it unchanged.

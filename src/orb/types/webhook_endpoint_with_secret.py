@@ -26,7 +26,9 @@ class WebhookEndpointWithSecret(BaseModel):
     enabled_event_types: Optional[List[str]] = None
     """The webhook event types sent to this endpoint.
 
-    If null, all event types are sent.
+    An endpoint created without a list is subscribed to every event type available
+    to the account when it's created. Event types Orb adds later aren't sent to it
+    until you add them with the update endpoint.
     """
 
     payload_style: Literal["expanded", "standard"]

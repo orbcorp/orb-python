@@ -17,7 +17,7 @@ class WebhookEndpointCreateParams(TypedDict, total=False):
     enabled_event_types: Optional[SequenceNotStr[str]]
     """The webhook event types to send to this endpoint.
 
-    If omitted or null, all event types are sent.
+    If omitted or null, every event type currently available to the account is sent.
     """
 
     payload_style: Optional[Literal["expanded", "standard"]]

@@ -482,7 +482,11 @@ class Properties(BaseModel):
 
 
 class InvoiceIssuedStandardWebhookEvent(BaseModel):
-    """Issued when an invoice transitions to the "issued" state."""
+    """Issued when an invoice transitions to the "issued" state.
+
+    By default, Orb doesn't send this event for an invoice with no line items, such as an invoice whose only usage
+    prices had no usage in the period.
+    """
 
     id: str
     """The ID of this webhook event."""
