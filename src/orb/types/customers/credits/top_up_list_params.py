@@ -16,5 +16,11 @@ class TopUpListParams(TypedDict, total=False):
     request.
     """
 
+    include_inactive: bool
+    """
+    If true, also return top-ups that were deactivated or replaced by a newer
+    top-up.
+    """
+
     limit: int
     """The number of items to fetch. Defaults to 20."""

@@ -146,6 +146,7 @@ class TopUps(SyncAPIResource):
         customer_id: str,
         *,
         cursor: Optional[str] | Omit = omit,
+        include_inactive: bool | Omit = omit,
         limit: int | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
@@ -154,11 +155,15 @@ class TopUps(SyncAPIResource):
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> SyncPage[TopUpListResponse]:
-        """
-        This endpoint returns a list of a customer's active top-ups; a top-up that has
-        been deactivated is not included. While a top-up is active, the customer's
-        balance is increased by the top-up amount whenever it falls to the top-up's
-        threshold.
+        """This endpoint returns a list of a customer's active top-ups.
+
+        While a top-up is
+        active, the customer's balance is increased by the top-up amount whenever it
+        falls to the top-up's threshold.
+
+        Top-ups that were deactivated or replaced by a newer top-up are only included
+        when `include_inactive` is true. Results are ordered by creation time, newest
+        first.
 
         The response also includes pagination_metadata, which lets the caller retrieve
         the next page of results if they exist.
@@ -166,6 +171,9 @@ class TopUps(SyncAPIResource):
         Args:
           cursor: Cursor for pagination. This can be populated by the `next_cursor` value returned
               from the initial request.
+
+          include_inactive: If true, also return top-ups that were deactivated or replaced by a newer
+              top-up.
 
           limit: The number of items to fetch. Defaults to 20.
 
@@ -190,6 +198,7 @@ class TopUps(SyncAPIResource):
                 query=maybe_transform(
                     {
                         "cursor": cursor,
+                        "include_inactive": include_inactive,
                         "limit": limit,
                     },
                     top_up_list_params.TopUpListParams,
@@ -393,6 +402,7 @@ class TopUps(SyncAPIResource):
         external_customer_id: str,
         *,
         cursor: Optional[str] | Omit = omit,
+        include_inactive: bool | Omit = omit,
         limit: int | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
@@ -401,11 +411,15 @@ class TopUps(SyncAPIResource):
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> SyncPage[TopUpListByExternalIDResponse]:
-        """
-        This endpoint returns a list of a customer's active top-ups; a top-up that has
-        been deactivated is not included. While a top-up is active, the customer's
-        balance is increased by the top-up amount whenever it falls to the top-up's
-        threshold.
+        """This endpoint returns a list of a customer's active top-ups.
+
+        While a top-up is
+        active, the customer's balance is increased by the top-up amount whenever it
+        falls to the top-up's threshold.
+
+        Top-ups that were deactivated or replaced by a newer top-up are only included
+        when `include_inactive` is true. Results are ordered by creation time, newest
+        first.
 
         The response also includes pagination_metadata, which lets the caller retrieve
         the next page of results if they exist.
@@ -413,6 +427,9 @@ class TopUps(SyncAPIResource):
         Args:
           cursor: Cursor for pagination. This can be populated by the `next_cursor` value returned
               from the initial request.
+
+          include_inactive: If true, also return top-ups that were deactivated or replaced by a newer
+              top-up.
 
           limit: The number of items to fetch. Defaults to 20.
 
@@ -442,6 +459,7 @@ class TopUps(SyncAPIResource):
                 query=maybe_transform(
                     {
                         "cursor": cursor,
+                        "include_inactive": include_inactive,
                         "limit": limit,
                     },
                     top_up_list_by_external_id_params.TopUpListByExternalIDParams,
@@ -567,6 +585,7 @@ class AsyncTopUps(AsyncAPIResource):
         customer_id: str,
         *,
         cursor: Optional[str] | Omit = omit,
+        include_inactive: bool | Omit = omit,
         limit: int | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
@@ -575,11 +594,15 @@ class AsyncTopUps(AsyncAPIResource):
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> AsyncPaginator[TopUpListResponse, AsyncPage[TopUpListResponse]]:
-        """
-        This endpoint returns a list of a customer's active top-ups; a top-up that has
-        been deactivated is not included. While a top-up is active, the customer's
-        balance is increased by the top-up amount whenever it falls to the top-up's
-        threshold.
+        """This endpoint returns a list of a customer's active top-ups.
+
+        While a top-up is
+        active, the customer's balance is increased by the top-up amount whenever it
+        falls to the top-up's threshold.
+
+        Top-ups that were deactivated or replaced by a newer top-up are only included
+        when `include_inactive` is true. Results are ordered by creation time, newest
+        first.
 
         The response also includes pagination_metadata, which lets the caller retrieve
         the next page of results if they exist.
@@ -587,6 +610,9 @@ class AsyncTopUps(AsyncAPIResource):
         Args:
           cursor: Cursor for pagination. This can be populated by the `next_cursor` value returned
               from the initial request.
+
+          include_inactive: If true, also return top-ups that were deactivated or replaced by a newer
+              top-up.
 
           limit: The number of items to fetch. Defaults to 20.
 
@@ -611,6 +637,7 @@ class AsyncTopUps(AsyncAPIResource):
                 query=maybe_transform(
                     {
                         "cursor": cursor,
+                        "include_inactive": include_inactive,
                         "limit": limit,
                     },
                     top_up_list_params.TopUpListParams,
@@ -814,6 +841,7 @@ class AsyncTopUps(AsyncAPIResource):
         external_customer_id: str,
         *,
         cursor: Optional[str] | Omit = omit,
+        include_inactive: bool | Omit = omit,
         limit: int | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
@@ -822,11 +850,15 @@ class AsyncTopUps(AsyncAPIResource):
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> AsyncPaginator[TopUpListByExternalIDResponse, AsyncPage[TopUpListByExternalIDResponse]]:
-        """
-        This endpoint returns a list of a customer's active top-ups; a top-up that has
-        been deactivated is not included. While a top-up is active, the customer's
-        balance is increased by the top-up amount whenever it falls to the top-up's
-        threshold.
+        """This endpoint returns a list of a customer's active top-ups.
+
+        While a top-up is
+        active, the customer's balance is increased by the top-up amount whenever it
+        falls to the top-up's threshold.
+
+        Top-ups that were deactivated or replaced by a newer top-up are only included
+        when `include_inactive` is true. Results are ordered by creation time, newest
+        first.
 
         The response also includes pagination_metadata, which lets the caller retrieve
         the next page of results if they exist.
@@ -834,6 +866,9 @@ class AsyncTopUps(AsyncAPIResource):
         Args:
           cursor: Cursor for pagination. This can be populated by the `next_cursor` value returned
               from the initial request.
+
+          include_inactive: If true, also return top-ups that were deactivated or replaced by a newer
+              top-up.
 
           limit: The number of items to fetch. Defaults to 20.
 
@@ -863,6 +898,7 @@ class AsyncTopUps(AsyncAPIResource):
                 query=maybe_transform(
                     {
                         "cursor": cursor,
+                        "include_inactive": include_inactive,
                         "limit": limit,
                     },
                     top_up_list_by_external_id_params.TopUpListByExternalIDParams,

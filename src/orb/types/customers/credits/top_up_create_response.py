@@ -1,6 +1,7 @@
 # File generated from our OpenAPI spec by Stainless. See CONTRIBUTING.md for details.
 
 from typing import Optional
+from datetime import datetime
 from typing_extensions import Literal
 
 from ...._models import BaseModel
@@ -12,8 +13,18 @@ __all__ = ["TopUpCreateResponse"]
 class TopUpCreateResponse(BaseModel):
     id: str
 
+    active: bool
+    """Whether the top-up is active.
+
+    A top-up stops being active when it is deactivated or replaced by a new top-up
+    in the same currency.
+    """
+
     amount: str
     """The amount to increment when the threshold is reached."""
+
+    created_at: datetime
+    """The creation time of the top-up in Orb."""
 
     currency: str
     """The currency or custom pricing unit to use for this top-up.
