@@ -690,6 +690,44 @@ class TestInvoices:
             )
 
     @parametrize
+    def test_method_reset_hosted_invoice_url(self, client: Orb) -> None:
+        invoice = client.invoices.reset_hosted_invoice_url(
+            "invoice_id",
+        )
+        assert_matches_type(Invoice, invoice, path=["response"])
+
+    @parametrize
+    def test_raw_response_reset_hosted_invoice_url(self, client: Orb) -> None:
+        response = client.invoices.with_raw_response.reset_hosted_invoice_url(
+            "invoice_id",
+        )
+
+        assert response.is_closed is True
+        assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+        invoice = response.parse()
+        assert_matches_type(Invoice, invoice, path=["response"])
+
+    @parametrize
+    def test_streaming_response_reset_hosted_invoice_url(self, client: Orb) -> None:
+        with client.invoices.with_streaming_response.reset_hosted_invoice_url(
+            "invoice_id",
+        ) as response:
+            assert not response.is_closed
+            assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+
+            invoice = response.parse()
+            assert_matches_type(Invoice, invoice, path=["response"])
+
+        assert cast(Any, response.is_closed) is True
+
+    @parametrize
+    def test_path_params_reset_hosted_invoice_url(self, client: Orb) -> None:
+        with pytest.raises(ValueError, match=r"Expected a non-empty value for `invoice_id` but received ''"):
+            client.invoices.with_raw_response.reset_hosted_invoice_url(
+                "",
+            )
+
+    @parametrize
     def test_method_void(self, client: Orb) -> None:
         invoice = client.invoices.void(
             "invoice_id",
@@ -1395,6 +1433,44 @@ class TestAsyncInvoices:
     async def test_path_params_regenerate_receipt_pdf(self, async_client: AsyncOrb) -> None:
         with pytest.raises(ValueError, match=r"Expected a non-empty value for `invoice_id` but received ''"):
             await async_client.invoices.with_raw_response.regenerate_receipt_pdf(
+                "",
+            )
+
+    @parametrize
+    async def test_method_reset_hosted_invoice_url(self, async_client: AsyncOrb) -> None:
+        invoice = await async_client.invoices.reset_hosted_invoice_url(
+            "invoice_id",
+        )
+        assert_matches_type(Invoice, invoice, path=["response"])
+
+    @parametrize
+    async def test_raw_response_reset_hosted_invoice_url(self, async_client: AsyncOrb) -> None:
+        response = await async_client.invoices.with_raw_response.reset_hosted_invoice_url(
+            "invoice_id",
+        )
+
+        assert response.is_closed is True
+        assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+        invoice = response.parse()
+        assert_matches_type(Invoice, invoice, path=["response"])
+
+    @parametrize
+    async def test_streaming_response_reset_hosted_invoice_url(self, async_client: AsyncOrb) -> None:
+        async with async_client.invoices.with_streaming_response.reset_hosted_invoice_url(
+            "invoice_id",
+        ) as response:
+            assert not response.is_closed
+            assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+
+            invoice = await response.parse()
+            assert_matches_type(Invoice, invoice, path=["response"])
+
+        assert cast(Any, response.is_closed) is True
+
+    @parametrize
+    async def test_path_params_reset_hosted_invoice_url(self, async_client: AsyncOrb) -> None:
+        with pytest.raises(ValueError, match=r"Expected a non-empty value for `invoice_id` but received ''"):
+            await async_client.invoices.with_raw_response.reset_hosted_invoice_url(
                 "",
             )
 

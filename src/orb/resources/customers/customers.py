@@ -1105,6 +1105,99 @@ class Customers(SyncAPIResource):
             cast_to=Customer,
         )
 
+    def reset_portal_url(
+        self,
+        customer_id: str,
+        *,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
+    ) -> Customer:
+        """Resets the customer's permanent portal URL.
+
+        The existing `portal_url` stops
+        working immediately and the returned customer has a new `portal_url`.
+        Short-lived URLs created with
+        [Create portal session](create-customer-portal-session) are not affected.
+
+        Args:
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
+        """
+        if not customer_id:
+            raise ValueError(f"Expected a non-empty value for `customer_id` but received {customer_id!r}")
+        return self._post(
+            path_template("/customers/{customer_id}/reset_portal_url", customer_id=customer_id),
+            options=make_request_options(
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
+            ),
+            cast_to=Customer,
+        )
+
+    def reset_portal_url_by_external_id(
+        self,
+        external_customer_id: str,
+        *,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
+    ) -> Customer:
+        """Resets the customer's permanent portal URL.
+
+        The existing `portal_url` stops
+        working immediately and the returned customer has a new `portal_url`.
+        Short-lived URLs created with
+        [Create portal session](create-customer-portal-session) are not affected.
+
+        Args:
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
+        """
+        if not external_customer_id:
+            raise ValueError(
+                f"Expected a non-empty value for `external_customer_id` but received {external_customer_id!r}"
+            )
+        return self._post(
+            path_template(
+                "/customers/external_customer_id/{external_customer_id}/reset_portal_url",
+                external_customer_id=external_customer_id,
+            ),
+            options=make_request_options(
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
+            ),
+            cast_to=Customer,
+        )
+
     def sync_payment_methods_from_gateway(
         self,
         customer_id: str,
@@ -2542,6 +2635,99 @@ class AsyncCustomers(AsyncAPIResource):
             cast_to=Customer,
         )
 
+    async def reset_portal_url(
+        self,
+        customer_id: str,
+        *,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
+    ) -> Customer:
+        """Resets the customer's permanent portal URL.
+
+        The existing `portal_url` stops
+        working immediately and the returned customer has a new `portal_url`.
+        Short-lived URLs created with
+        [Create portal session](create-customer-portal-session) are not affected.
+
+        Args:
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
+        """
+        if not customer_id:
+            raise ValueError(f"Expected a non-empty value for `customer_id` but received {customer_id!r}")
+        return await self._post(
+            path_template("/customers/{customer_id}/reset_portal_url", customer_id=customer_id),
+            options=make_request_options(
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
+            ),
+            cast_to=Customer,
+        )
+
+    async def reset_portal_url_by_external_id(
+        self,
+        external_customer_id: str,
+        *,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
+    ) -> Customer:
+        """Resets the customer's permanent portal URL.
+
+        The existing `portal_url` stops
+        working immediately and the returned customer has a new `portal_url`.
+        Short-lived URLs created with
+        [Create portal session](create-customer-portal-session) are not affected.
+
+        Args:
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
+        """
+        if not external_customer_id:
+            raise ValueError(
+                f"Expected a non-empty value for `external_customer_id` but received {external_customer_id!r}"
+            )
+        return await self._post(
+            path_template(
+                "/customers/external_customer_id/{external_customer_id}/reset_portal_url",
+                external_customer_id=external_customer_id,
+            ),
+            options=make_request_options(
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
+            ),
+            cast_to=Customer,
+        )
+
     async def sync_payment_methods_from_gateway(
         self,
         customer_id: str,
@@ -2972,6 +3158,12 @@ class CustomersWithRawResponse:
         self.fetch_by_external_id = _legacy_response.to_raw_response_wrapper(
             customers.fetch_by_external_id,
         )
+        self.reset_portal_url = _legacy_response.to_raw_response_wrapper(
+            customers.reset_portal_url,
+        )
+        self.reset_portal_url_by_external_id = _legacy_response.to_raw_response_wrapper(
+            customers.reset_portal_url_by_external_id,
+        )
         self.sync_payment_methods_from_gateway = _legacy_response.to_raw_response_wrapper(
             customers.sync_payment_methods_from_gateway,
         )
@@ -3077,6 +3269,12 @@ class AsyncCustomersWithRawResponse:
         )
         self.fetch_by_external_id = _legacy_response.async_to_raw_response_wrapper(
             customers.fetch_by_external_id,
+        )
+        self.reset_portal_url = _legacy_response.async_to_raw_response_wrapper(
+            customers.reset_portal_url,
+        )
+        self.reset_portal_url_by_external_id = _legacy_response.async_to_raw_response_wrapper(
+            customers.reset_portal_url_by_external_id,
         )
         self.sync_payment_methods_from_gateway = _legacy_response.async_to_raw_response_wrapper(
             customers.sync_payment_methods_from_gateway,
@@ -3184,6 +3382,12 @@ class CustomersWithStreamingResponse:
         self.fetch_by_external_id = to_streamed_response_wrapper(
             customers.fetch_by_external_id,
         )
+        self.reset_portal_url = to_streamed_response_wrapper(
+            customers.reset_portal_url,
+        )
+        self.reset_portal_url_by_external_id = to_streamed_response_wrapper(
+            customers.reset_portal_url_by_external_id,
+        )
         self.sync_payment_methods_from_gateway = to_streamed_response_wrapper(
             customers.sync_payment_methods_from_gateway,
         )
@@ -3289,6 +3493,12 @@ class AsyncCustomersWithStreamingResponse:
         )
         self.fetch_by_external_id = async_to_streamed_response_wrapper(
             customers.fetch_by_external_id,
+        )
+        self.reset_portal_url = async_to_streamed_response_wrapper(
+            customers.reset_portal_url,
+        )
+        self.reset_portal_url_by_external_id = async_to_streamed_response_wrapper(
+            customers.reset_portal_url_by_external_id,
         )
         self.sync_payment_methods_from_gateway = async_to_streamed_response_wrapper(
             customers.sync_payment_methods_from_gateway,
