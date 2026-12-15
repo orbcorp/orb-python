@@ -1,5 +1,14 @@
 # Changelog
 
+## [4.111.0](https://github.com/orbcorp/orb-python/compare/v4.110.0...v4.111.0) (2026-12-15)
+
+
+### Features
+
+* **api:** Add Orb-Cache-Control header to customer credit balance alert creation ([9ce5018](https://github.com/orbcorp/orb-python/commit/9ce5018405a4c3a19d537add72fce48f075be737))
+* **api:** api update ([9ce5018](https://github.com/orbcorp/orb-python/commit/9ce5018405a4c3a19d537add72fce48f075be737))
+* **api:** api update ([d8588a9](https://github.com/orbcorp/orb-python/commit/d8588a939a1f7a44a093e340b761e1810b508f97))
+
 ## [4.110.0](https://github.com/orbcorp/orb-python/compare/v4.109.0...v4.110.0) (2026-12-13)
 
 
