@@ -1,5 +1,17 @@
 # Changelog
 
+## [4.112.0](https://github.com/orbcorp/orb-python/compare/v4.111.0...v4.112.0) (2026-12-16)
+
+
+### Features
+
+* **api:** Reword SCIM prerequisites and add a limitations section ([#3106](https://github.com/orbcorp/orb-python/issues/3106)) ([c6ae077](https://github.com/orbcorp/orb-python/commit/c6ae0774b5ffbd367c18b230d7f5655e73ad2e95))
+
+
+### Bug Fixes
+
+* **api:** Clarify customer deletion blocked by issued invoices in live mode only ([9cf1f3b](https://github.com/orbcorp/orb-python/commit/9cf1f3b3daf254dd8cf3ed60e8649ec1294856f2))
+
 ## [4.111.0](https://github.com/orbcorp/orb-python/compare/v4.110.0...v4.111.0) (2026-12-15)
 
 
