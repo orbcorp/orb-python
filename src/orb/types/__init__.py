@@ -372,9 +372,6 @@ from .subscription_spend_exceeded_webhook_event import (
 from .subscription_usage_exceeded_webhook_event import (
     SubscriptionUsageExceededWebhookEvent as SubscriptionUsageExceededWebhookEvent,
 )
-from .invoice_invoice_date_elapsed_webhook_event import (
-    InvoiceInvoiceDateElapsedWebhookEvent as InvoiceInvoiceDateElapsedWebhookEvent,
-)
 from .data_exports_transfer_success_webhook_event import (
     DataExportsTransferSuccessWebhookEvent as DataExportsTransferSuccessWebhookEvent,
 )

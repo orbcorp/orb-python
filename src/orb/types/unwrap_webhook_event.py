@@ -41,7 +41,6 @@ from .data_exports_transfer_error_webhook_event import DataExportsTransferErrorW
 from .subscription_alert_disabled_webhook_event import SubscriptionAlertDisabledWebhookEvent
 from .subscription_spend_exceeded_webhook_event import SubscriptionSpendExceededWebhookEvent
 from .subscription_usage_exceeded_webhook_event import SubscriptionUsageExceededWebhookEvent
-from .invoice_invoice_date_elapsed_webhook_event import InvoiceInvoiceDateElapsedWebhookEvent
 from .data_exports_transfer_success_webhook_event import DataExportsTransferSuccessWebhookEvent
 from .invoice_accounting_sync_failed_webhook_event import InvoiceAccountingSyncFailedWebhookEvent
 from .invoice_dunning_schedule_ended_webhook_event import InvoiceDunningScheduleEndedWebhookEvent
@@ -121,7 +120,6 @@ UnwrapWebhookEvent: TypeAlias = Union[
     InvoiceDunningScheduleResetWebhookEvent,
     InvoiceDunningScheduleStepExecutedWebhookEvent,
     InvoiceEditedWebhookEvent,
-    InvoiceInvoiceDateElapsedWebhookEvent,
     InvoiceIssueFailedWebhookEvent,
     InvoiceIssuedWebhookEvent,
     InvoiceIssuedSummaryWebhookEvent,
