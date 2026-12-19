@@ -15,6 +15,9 @@ __all__ = [
     "AccountingSyncConfiguration",
     "AccountingSyncConfigurationAccountingProvider",
     "DefaultPaymentMethod",
+    "InvoicingProviderConfiguration",
+    "InvoicingProviderConfigurationInvoicingProvider",
+    "InvoicingProviderConfigurationInvoicingProviderCustomField",
     "PaymentConfiguration",
     "PaymentConfigurationPaymentProvider",
     "ReportingConfiguration",
@@ -79,6 +82,63 @@ class DefaultPaymentMethod(BaseModel):
     The external payment provider this method belongs to, derived from the linked
     payment gateway connection (e.g. `adyen` or `stripe`). Null if the connection
     has been removed.
+    """
+
+
+class InvoicingProviderConfigurationInvoicingProviderCustomField(BaseModel):
+    name: str
+    """The custom field's label, up to 40 characters."""
+
+    value: str
+    """The custom field's value, up to 140 characters."""
+
+
+class InvoicingProviderConfigurationInvoicingProvider(BaseModel):
+    """Settings for one third-party invoicing provider.
+
+    A setting left null isn't sent, so the provider's own default
+    applies.
+    """
+
+    provider_type: Literal["stripe"]
+    """The third-party invoicing provider these settings are for.
+
+    `stripe` is Stripe Invoicing.
+    """
+
+    custom_fields: Optional[List[InvoicingProviderConfigurationInvoicingProviderCustomField]] = None
+    """Up to 4 name-value pairs shown on the Stripe invoice.
+
+    When unset, Stripe adds the Stripe customer's default custom fields; an empty
+    list sends none.
+    """
+
+    footer: Optional[str] = None
+    """Footer text shown on the Stripe invoice."""
+
+    payment_method_types: Optional[List[str]] = None
+    """
+    Stripe payment method types offered on the invoice, sent as
+    `payment_settings.payment_method_types`. Not sent when Stripe charges the
+    invoice automatically.
+    """
+
+    rendering_template: Optional[str] = None
+    """
+    ID of the Stripe invoice rendering template to use, sent as
+    `rendering.template`.
+    """
+
+
+class InvoicingProviderConfiguration(BaseModel):
+    """
+    Settings Orb passes to a third-party invoicing provider (currently Stripe Invoicing) when it creates this customer's invoices there. Only used when the customer's `payment_provider` is `stripe_invoice`; it has no effect on invoices issued through Orb Invoicing. Applies to invoices synced after it's set. To limit the payment methods Orb uses when it collects payment itself, use `payment_configuration`.
+    """
+
+    invoicing_providers: Optional[List[InvoicingProviderConfigurationInvoicingProvider]] = None
+    """Settings for each third-party invoicing provider.
+
+    Each provider can appear at most once.
     """
 
 
@@ -397,6 +457,16 @@ class Customer(BaseModel):
 
     The serialization is intentionally minimal for now; provider-pulled details
     (e.g. card display metadata) will be added over time.
+    """
+
+    invoicing_provider_configuration: Optional[InvoicingProviderConfiguration] = None
+    """
+    Settings Orb passes to a third-party invoicing provider (currently Stripe
+    Invoicing) when it creates this customer's invoices there. Only used when the
+    customer's `payment_provider` is `stripe_invoice`; it has no effect on invoices
+    issued through Orb Invoicing. Applies to invoices synced after it's set. To
+    limit the payment methods Orb uses when it collects payment itself, use
+    `payment_configuration`.
     """
 
     payment_configuration: Optional[PaymentConfiguration] = None

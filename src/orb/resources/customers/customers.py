@@ -189,6 +189,7 @@ class Customers(SyncAPIResource):
         email_delivery: Optional[bool] | Omit = omit,
         external_customer_id: Optional[str] | Omit = omit,
         hierarchy: Optional[CustomerHierarchyConfigParam] | Omit = omit,
+        invoicing_provider_configuration: Optional[customer_create_params.InvoicingProviderConfiguration] | Omit = omit,
         metadata: Optional[Dict[str, Optional[str]]] | Omit = omit,
         payment_configuration: Optional[customer_create_params.PaymentConfiguration] | Omit = omit,
         payment_provider: Optional[
@@ -255,6 +256,13 @@ class Customers(SyncAPIResource):
               an existing identifier in your system.
 
           hierarchy: The hierarchical relationships for this customer.
+
+          invoicing_provider_configuration: Settings Orb passes to a third-party invoicing provider (currently Stripe
+              Invoicing) when it creates this customer's invoices there. Only used when the
+              customer's `payment_provider` is `stripe_invoice`; it has no effect on invoices
+              issued through Orb Invoicing. Applies to invoices synced after it's set. To
+              limit the payment methods Orb uses when it collects payment itself, use
+              `payment_configuration`.
 
           metadata: User-specified key/value pairs for the resource. Individual keys can be removed
               by setting the value to `null`, and the entire metadata mapping can be cleared
@@ -455,6 +463,7 @@ class Customers(SyncAPIResource):
                     "email_delivery": email_delivery,
                     "external_customer_id": external_customer_id,
                     "hierarchy": hierarchy,
+                    "invoicing_provider_configuration": invoicing_provider_configuration,
                     "metadata": metadata,
                     "payment_configuration": payment_configuration,
                     "payment_provider": payment_provider,
@@ -494,6 +503,7 @@ class Customers(SyncAPIResource):
         email_delivery: Optional[bool] | Omit = omit,
         external_customer_id: Optional[str] | Omit = omit,
         hierarchy: Optional[CustomerHierarchyConfigParam] | Omit = omit,
+        invoicing_provider_configuration: Optional[customer_update_params.InvoicingProviderConfiguration] | Omit = omit,
         metadata: Optional[Dict[str, Optional[str]]] | Omit = omit,
         name: Optional[str] | Omit = omit,
         payment_configuration: Optional[customer_update_params.PaymentConfiguration] | Omit = omit,
@@ -557,6 +567,14 @@ class Customers(SyncAPIResource):
               subscription creation.
 
           hierarchy: The hierarchical relationships for this customer.
+
+          invoicing_provider_configuration: Settings Orb passes to a third-party invoicing provider (currently Stripe
+              Invoicing) when it creates this customer's invoices there. Only used when the
+              customer's `payment_provider` is `stripe_invoice`; it has no effect on invoices
+              issued through Orb Invoicing. Applies to invoices synced after it's set. To
+              limit the payment methods Orb uses when it collects payment itself, use
+              `payment_configuration`. Replaces the customer's current invoicing provider
+              configuration; pass `null` to clear it.
 
           metadata: User-specified key/value pairs for the resource. Individual keys can be removed
               by setting the value to `null`, and the entire metadata mapping can be cleared
@@ -761,6 +779,7 @@ class Customers(SyncAPIResource):
                     "email_delivery": email_delivery,
                     "external_customer_id": external_customer_id,
                     "hierarchy": hierarchy,
+                    "invoicing_provider_configuration": invoicing_provider_configuration,
                     "metadata": metadata,
                     "name": name,
                     "payment_configuration": payment_configuration,
@@ -1310,6 +1329,8 @@ class Customers(SyncAPIResource):
         email_delivery: Optional[bool] | Omit = omit,
         external_customer_id: Optional[str] | Omit = omit,
         hierarchy: Optional[CustomerHierarchyConfigParam] | Omit = omit,
+        invoicing_provider_configuration: Optional[customer_update_by_external_id_params.InvoicingProviderConfiguration]
+        | Omit = omit,
         metadata: Optional[Dict[str, Optional[str]]] | Omit = omit,
         name: Optional[str] | Omit = omit,
         payment_configuration: Optional[customer_update_by_external_id_params.PaymentConfiguration] | Omit = omit,
@@ -1371,6 +1392,14 @@ class Customers(SyncAPIResource):
               subscription creation.
 
           hierarchy: The hierarchical relationships for this customer.
+
+          invoicing_provider_configuration: Settings Orb passes to a third-party invoicing provider (currently Stripe
+              Invoicing) when it creates this customer's invoices there. Only used when the
+              customer's `payment_provider` is `stripe_invoice`; it has no effect on invoices
+              issued through Orb Invoicing. Applies to invoices synced after it's set. To
+              limit the payment methods Orb uses when it collects payment itself, use
+              `payment_configuration`. Replaces the customer's current invoicing provider
+              configuration; pass `null` to clear it.
 
           metadata: User-specified key/value pairs for the resource. Individual keys can be removed
               by setting the value to `null`, and the entire metadata mapping can be cleared
@@ -1575,6 +1604,7 @@ class Customers(SyncAPIResource):
                     "email_delivery": email_delivery,
                     "external_customer_id": external_customer_id,
                     "hierarchy": hierarchy,
+                    "invoicing_provider_configuration": invoicing_provider_configuration,
                     "metadata": metadata,
                     "name": name,
                     "payment_configuration": payment_configuration,
@@ -1718,6 +1748,7 @@ class AsyncCustomers(AsyncAPIResource):
         email_delivery: Optional[bool] | Omit = omit,
         external_customer_id: Optional[str] | Omit = omit,
         hierarchy: Optional[CustomerHierarchyConfigParam] | Omit = omit,
+        invoicing_provider_configuration: Optional[customer_create_params.InvoicingProviderConfiguration] | Omit = omit,
         metadata: Optional[Dict[str, Optional[str]]] | Omit = omit,
         payment_configuration: Optional[customer_create_params.PaymentConfiguration] | Omit = omit,
         payment_provider: Optional[
@@ -1784,6 +1815,13 @@ class AsyncCustomers(AsyncAPIResource):
               an existing identifier in your system.
 
           hierarchy: The hierarchical relationships for this customer.
+
+          invoicing_provider_configuration: Settings Orb passes to a third-party invoicing provider (currently Stripe
+              Invoicing) when it creates this customer's invoices there. Only used when the
+              customer's `payment_provider` is `stripe_invoice`; it has no effect on invoices
+              issued through Orb Invoicing. Applies to invoices synced after it's set. To
+              limit the payment methods Orb uses when it collects payment itself, use
+              `payment_configuration`.
 
           metadata: User-specified key/value pairs for the resource. Individual keys can be removed
               by setting the value to `null`, and the entire metadata mapping can be cleared
@@ -1984,6 +2022,7 @@ class AsyncCustomers(AsyncAPIResource):
                     "email_delivery": email_delivery,
                     "external_customer_id": external_customer_id,
                     "hierarchy": hierarchy,
+                    "invoicing_provider_configuration": invoicing_provider_configuration,
                     "metadata": metadata,
                     "payment_configuration": payment_configuration,
                     "payment_provider": payment_provider,
@@ -2023,6 +2062,7 @@ class AsyncCustomers(AsyncAPIResource):
         email_delivery: Optional[bool] | Omit = omit,
         external_customer_id: Optional[str] | Omit = omit,
         hierarchy: Optional[CustomerHierarchyConfigParam] | Omit = omit,
+        invoicing_provider_configuration: Optional[customer_update_params.InvoicingProviderConfiguration] | Omit = omit,
         metadata: Optional[Dict[str, Optional[str]]] | Omit = omit,
         name: Optional[str] | Omit = omit,
         payment_configuration: Optional[customer_update_params.PaymentConfiguration] | Omit = omit,
@@ -2086,6 +2126,14 @@ class AsyncCustomers(AsyncAPIResource):
               subscription creation.
 
           hierarchy: The hierarchical relationships for this customer.
+
+          invoicing_provider_configuration: Settings Orb passes to a third-party invoicing provider (currently Stripe
+              Invoicing) when it creates this customer's invoices there. Only used when the
+              customer's `payment_provider` is `stripe_invoice`; it has no effect on invoices
+              issued through Orb Invoicing. Applies to invoices synced after it's set. To
+              limit the payment methods Orb uses when it collects payment itself, use
+              `payment_configuration`. Replaces the customer's current invoicing provider
+              configuration; pass `null` to clear it.
 
           metadata: User-specified key/value pairs for the resource. Individual keys can be removed
               by setting the value to `null`, and the entire metadata mapping can be cleared
@@ -2290,6 +2338,7 @@ class AsyncCustomers(AsyncAPIResource):
                     "email_delivery": email_delivery,
                     "external_customer_id": external_customer_id,
                     "hierarchy": hierarchy,
+                    "invoicing_provider_configuration": invoicing_provider_configuration,
                     "metadata": metadata,
                     "name": name,
                     "payment_configuration": payment_configuration,
@@ -2839,6 +2888,8 @@ class AsyncCustomers(AsyncAPIResource):
         email_delivery: Optional[bool] | Omit = omit,
         external_customer_id: Optional[str] | Omit = omit,
         hierarchy: Optional[CustomerHierarchyConfigParam] | Omit = omit,
+        invoicing_provider_configuration: Optional[customer_update_by_external_id_params.InvoicingProviderConfiguration]
+        | Omit = omit,
         metadata: Optional[Dict[str, Optional[str]]] | Omit = omit,
         name: Optional[str] | Omit = omit,
         payment_configuration: Optional[customer_update_by_external_id_params.PaymentConfiguration] | Omit = omit,
@@ -2900,6 +2951,14 @@ class AsyncCustomers(AsyncAPIResource):
               subscription creation.
 
           hierarchy: The hierarchical relationships for this customer.
+
+          invoicing_provider_configuration: Settings Orb passes to a third-party invoicing provider (currently Stripe
+              Invoicing) when it creates this customer's invoices there. Only used when the
+              customer's `payment_provider` is `stripe_invoice`; it has no effect on invoices
+              issued through Orb Invoicing. Applies to invoices synced after it's set. To
+              limit the payment methods Orb uses when it collects payment itself, use
+              `payment_configuration`. Replaces the customer's current invoicing provider
+              configuration; pass `null` to clear it.
 
           metadata: User-specified key/value pairs for the resource. Individual keys can be removed
               by setting the value to `null`, and the entire metadata mapping can be cleared
@@ -3104,6 +3163,7 @@ class AsyncCustomers(AsyncAPIResource):
                     "email_delivery": email_delivery,
                     "external_customer_id": external_customer_id,
                     "hierarchy": hierarchy,
+                    "invoicing_provider_configuration": invoicing_provider_configuration,
                     "metadata": metadata,
                     "name": name,
                     "payment_configuration": payment_configuration,

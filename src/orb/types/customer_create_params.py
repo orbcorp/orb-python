@@ -17,6 +17,9 @@ from .new_accounting_sync_configuration_param import NewAccountingSyncConfigurat
 
 __all__ = [
     "CustomerCreateParams",
+    "InvoicingProviderConfiguration",
+    "InvoicingProviderConfigurationInvoicingProvider",
+    "InvoicingProviderConfigurationInvoicingProviderCustomField",
     "PaymentConfiguration",
     "PaymentConfigurationPaymentProvider",
     "TaxConfiguration",
@@ -87,6 +90,16 @@ class CustomerCreateParams(TypedDict, total=False):
 
     hierarchy: Optional[CustomerHierarchyConfigParam]
     """The hierarchical relationships for this customer."""
+
+    invoicing_provider_configuration: Optional[InvoicingProviderConfiguration]
+    """
+    Settings Orb passes to a third-party invoicing provider (currently Stripe
+    Invoicing) when it creates this customer's invoices there. Only used when the
+    customer's `payment_provider` is `stripe_invoice`; it has no effect on invoices
+    issued through Orb Invoicing. Applies to invoices synced after it's set. To
+    limit the payment methods Orb uses when it collects payment itself, use
+    `payment_configuration`.
+    """
 
     metadata: Optional[Dict[str, Optional[str]]]
     """User-specified key/value pairs for the resource.
@@ -288,6 +301,63 @@ class CustomerCreateParams(TypedDict, total=False):
     A timezone identifier from the IANA timezone database, such as
     `"America/Los_Angeles"`. This defaults to your account's timezone if not set.
     This cannot be changed after customer creation.
+    """
+
+
+class InvoicingProviderConfigurationInvoicingProviderCustomField(TypedDict, total=False):
+    name: Required[str]
+    """The custom field's label, up to 40 characters."""
+
+    value: Required[str]
+    """The custom field's value, up to 140 characters."""
+
+
+class InvoicingProviderConfigurationInvoicingProvider(TypedDict, total=False):
+    """Settings for one third-party invoicing provider.
+
+    A setting left null isn't sent, so the provider's own default
+    applies.
+    """
+
+    provider_type: Required[Literal["stripe"]]
+    """The third-party invoicing provider these settings are for.
+
+    `stripe` is Stripe Invoicing.
+    """
+
+    custom_fields: Optional[Iterable[InvoicingProviderConfigurationInvoicingProviderCustomField]]
+    """Up to 4 name-value pairs shown on the Stripe invoice.
+
+    When unset, Stripe adds the Stripe customer's default custom fields; an empty
+    list sends none.
+    """
+
+    footer: Optional[str]
+    """Footer text shown on the Stripe invoice."""
+
+    payment_method_types: Optional[SequenceNotStr[str]]
+    """
+    Stripe payment method types offered on the invoice, sent as
+    `payment_settings.payment_method_types`. Not sent when Stripe charges the
+    invoice automatically.
+    """
+
+    rendering_template: Optional[str]
+    """
+    ID of the Stripe invoice rendering template to use, sent as
+    `rendering.template`.
+    """
+
+
+class InvoicingProviderConfiguration(TypedDict, total=False):
+    """
+    Settings Orb passes to a third-party invoicing provider (currently Stripe Invoicing) when it creates this customer's invoices there. Only used when the customer's `payment_provider` is `stripe_invoice`; it has no effect on invoices issued through Orb Invoicing. Applies to invoices synced after it's set. To limit the payment methods Orb uses when it collects payment itself, use `payment_configuration`.
+    """
+
+    invoicing_providers: Iterable[InvoicingProviderConfigurationInvoicingProvider]
+    """Settings for each third-party invoicing provider.
+
+    Each provider can appear at most once.
     """
 
 

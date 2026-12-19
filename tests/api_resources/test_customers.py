@@ -64,6 +64,22 @@ class TestCustomers:
                 "child_customer_ids": ["string"],
                 "parent_customer_id": "parent_customer_id",
             },
+            invoicing_provider_configuration={
+                "invoicing_providers": [
+                    {
+                        "provider_type": "stripe",
+                        "custom_fields": [
+                            {
+                                "name": "x",
+                                "value": "x",
+                            }
+                        ],
+                        "footer": "x",
+                        "payment_method_types": ["string"],
+                        "rendering_template": "x",
+                    }
+                ]
+            },
             metadata={"foo": "string"},
             payment_configuration={
                 "payment_providers": [
@@ -173,6 +189,22 @@ class TestCustomers:
             hierarchy={
                 "child_customer_ids": ["string"],
                 "parent_customer_id": "parent_customer_id",
+            },
+            invoicing_provider_configuration={
+                "invoicing_providers": [
+                    {
+                        "provider_type": "stripe",
+                        "custom_fields": [
+                            {
+                                "name": "x",
+                                "value": "x",
+                            }
+                        ],
+                        "footer": "x",
+                        "payment_method_types": ["string"],
+                        "rendering_template": "x",
+                    }
+                ]
             },
             metadata={"foo": "string"},
             name="name",
@@ -686,6 +718,22 @@ class TestCustomers:
                 "child_customer_ids": ["string"],
                 "parent_customer_id": "parent_customer_id",
             },
+            invoicing_provider_configuration={
+                "invoicing_providers": [
+                    {
+                        "provider_type": "stripe",
+                        "custom_fields": [
+                            {
+                                "name": "x",
+                                "value": "x",
+                            }
+                        ],
+                        "footer": "x",
+                        "payment_method_types": ["string"],
+                        "rendering_template": "x",
+                    }
+                ]
+            },
             metadata={"foo": "string"},
             name="name",
             payment_configuration={
@@ -807,6 +855,22 @@ class TestAsyncCustomers:
                 "child_customer_ids": ["string"],
                 "parent_customer_id": "parent_customer_id",
             },
+            invoicing_provider_configuration={
+                "invoicing_providers": [
+                    {
+                        "provider_type": "stripe",
+                        "custom_fields": [
+                            {
+                                "name": "x",
+                                "value": "x",
+                            }
+                        ],
+                        "footer": "x",
+                        "payment_method_types": ["string"],
+                        "rendering_template": "x",
+                    }
+                ]
+            },
             metadata={"foo": "string"},
             payment_configuration={
                 "payment_providers": [
@@ -916,6 +980,22 @@ class TestAsyncCustomers:
             hierarchy={
                 "child_customer_ids": ["string"],
                 "parent_customer_id": "parent_customer_id",
+            },
+            invoicing_provider_configuration={
+                "invoicing_providers": [
+                    {
+                        "provider_type": "stripe",
+                        "custom_fields": [
+                            {
+                                "name": "x",
+                                "value": "x",
+                            }
+                        ],
+                        "footer": "x",
+                        "payment_method_types": ["string"],
+                        "rendering_template": "x",
+                    }
+                ]
             },
             metadata={"foo": "string"},
             name="name",
@@ -1440,6 +1520,22 @@ class TestAsyncCustomers:
             hierarchy={
                 "child_customer_ids": ["string"],
                 "parent_customer_id": "parent_customer_id",
+            },
+            invoicing_provider_configuration={
+                "invoicing_providers": [
+                    {
+                        "provider_type": "stripe",
+                        "custom_fields": [
+                            {
+                                "name": "x",
+                                "value": "x",
+                            }
+                        ],
+                        "footer": "x",
+                        "payment_method_types": ["string"],
+                        "rendering_template": "x",
+                    }
+                ]
             },
             metadata={"foo": "string"},
             name="name",
