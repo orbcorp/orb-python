@@ -1,7 +1,7 @@
 # File generated from our OpenAPI spec by Stainless. See CONTRIBUTING.md for details.
 
 from typing import Dict, List, Union, Optional
-from datetime import datetime
+from datetime import date, datetime
 from typing_extensions import Literal, Annotated, TypeAlias
 
 from .price import Price
@@ -708,4 +708,10 @@ class Invoice(BaseModel):
     """
     This is true if the invoice will be automatically issued in the future, and
     false otherwise.
+    """
+
+    tax_date: Optional[date] = None
+    """The date tax is calculated as of, when it differs from the invoice date.
+
+    `null` means the invoice date.
     """

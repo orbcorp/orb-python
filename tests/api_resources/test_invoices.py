@@ -85,6 +85,7 @@ class TestInvoices:
             memo="An optional memo for my invoice.",
             metadata={"foo": "string"},
             net_terms=0,
+            tax_date=parse_date("2026-12-01"),
             will_auto_issue=False,
         )
         assert_matches_type(Invoice, invoice, path=["response"])
@@ -153,6 +154,7 @@ class TestInvoices:
             invoice_date=parse_date("2023-09-22"),
             metadata={"foo": "string"},
             net_terms=0,
+            tax_date=parse_date("2026-12-01"),
         )
         assert_matches_type(Invoice, invoice, path=["response"])
 
@@ -832,6 +834,7 @@ class TestAsyncInvoices:
             memo="An optional memo for my invoice.",
             metadata={"foo": "string"},
             net_terms=0,
+            tax_date=parse_date("2026-12-01"),
             will_auto_issue=False,
         )
         assert_matches_type(Invoice, invoice, path=["response"])
@@ -900,6 +903,7 @@ class TestAsyncInvoices:
             invoice_date=parse_date("2023-09-22"),
             metadata={"foo": "string"},
             net_terms=0,
+            tax_date=parse_date("2026-12-01"),
         )
         assert_matches_type(Invoice, invoice, path=["response"])
 

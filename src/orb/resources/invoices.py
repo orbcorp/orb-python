@@ -81,6 +81,7 @@ class Invoices(SyncAPIResource):
         memo: Optional[str] | Omit = omit,
         metadata: Optional[Dict[str, Optional[str]]] | Omit = omit,
         net_terms: Optional[int] | Omit = omit,
+        tax_date: Union[str, date, None] | Omit = omit,
         will_auto_issue: bool | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
@@ -136,6 +137,9 @@ class Invoices(SyncAPIResource):
               '0' here represents that the invoice is due on issue. Do not set this field if
               you want to set a custom due date.
 
+          tax_date: The date tax is calculated as of, when it should differ from the invoice date.
+              Only for customers whose tax provider accepts a tax date.
+
           will_auto_issue: When true, auto-issues the invoice on the invoice date. If the invoice date is
               today's date or earlier, the invoice will be issued upon creation. When false,
               the resulting invoice will require manual review to issue. Defaults to false.
@@ -167,6 +171,7 @@ class Invoices(SyncAPIResource):
                     "memo": memo,
                     "metadata": metadata,
                     "net_terms": net_terms,
+                    "tax_date": tax_date,
                     "will_auto_issue": will_auto_issue,
                 },
                 invoice_create_params.InvoiceCreateParams,
@@ -190,6 +195,7 @@ class Invoices(SyncAPIResource):
         invoice_date: Union[Union[str, date], Union[str, datetime], None] | Omit = omit,
         metadata: Optional[Dict[str, Optional[str]]] | Omit = omit,
         net_terms: Optional[int] | Omit = omit,
+        tax_date: Union[str, date, None] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -229,6 +235,10 @@ class Invoices(SyncAPIResource):
               '0' here represents that the invoice is due on issue. Do not set this field if
               you want to set a custom due date.
 
+          tax_date: The date tax is calculated as of, when it should differ from the invoice date.
+              `null` clears it. Can only be modified on draft invoices whose tax provider
+              accepts a tax date.
+
           extra_headers: Send extra headers
 
           extra_query: Add additional query parameters to the request
@@ -250,6 +260,7 @@ class Invoices(SyncAPIResource):
                     "invoice_date": invoice_date,
                     "metadata": metadata,
                     "net_terms": net_terms,
+                    "tax_date": tax_date,
                 },
                 invoice_update_params.InvoiceUpdateParams,
             ),
@@ -326,9 +337,11 @@ class Invoices(SyncAPIResource):
               example, '7d' filters invoices due in the last 7 days, and '2m' filters those
               due in the last 2 months.
 
-          include_zero_quantity_line_items: Whether to return line items with a quantity of zero. When omitted, Orb returns
-              every line item. A line item that is grouped as part of a line item minimum is
-              always returned; an invoice-level minimum does not exempt it.
+          include_zero_quantity_line_items: Whether to return line items with a quantity of zero. When omitted, Orb follows
+              the account's invoice setting for hiding zero-quantity line items, and returns
+              every line item if that setting is off. A line item that is grouped as part of a
+              line item minimum is always returned; an invoice-level minimum does not exempt
+              it.
 
           limit: The number of items to fetch. Defaults to 20.
 
@@ -447,9 +460,11 @@ class Invoices(SyncAPIResource):
         identifier.
 
         Args:
-          include_zero_quantity_line_items: Whether to return line items with a quantity of zero. When omitted, Orb returns
-              every line item. A line item that is grouped as part of a line item minimum is
-              always returned; an invoice-level minimum does not exempt it.
+          include_zero_quantity_line_items: Whether to return line items with a quantity of zero. When omitted, Orb follows
+              the account's invoice setting for hiding zero-quantity line items, and returns
+              every line item if that setting is off. A line item that is grouped as part of a
+              line item minimum is always returned; an invoice-level minimum does not exempt
+              it.
 
           extra_headers: Send extra headers
 
@@ -494,9 +509,11 @@ class Invoices(SyncAPIResource):
         subscription.
 
         Args:
-          include_zero_quantity_line_items: Whether to return line items with a quantity of zero. When omitted, Orb returns
-              every line item. A line item that is grouped as part of a line item minimum is
-              always returned; an invoice-level minimum does not exempt it.
+          include_zero_quantity_line_items: Whether to return line items with a quantity of zero. When omitted, Orb follows
+              the account's invoice setting for hiding zero-quantity line items, and returns
+              every line item if that setting is off. A line item that is grouped as part of a
+              line item minimum is always returned; an invoice-level minimum does not exempt
+              it.
 
           extra_headers: Send extra headers
 
@@ -1127,6 +1144,7 @@ class AsyncInvoices(AsyncAPIResource):
         memo: Optional[str] | Omit = omit,
         metadata: Optional[Dict[str, Optional[str]]] | Omit = omit,
         net_terms: Optional[int] | Omit = omit,
+        tax_date: Union[str, date, None] | Omit = omit,
         will_auto_issue: bool | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
@@ -1182,6 +1200,9 @@ class AsyncInvoices(AsyncAPIResource):
               '0' here represents that the invoice is due on issue. Do not set this field if
               you want to set a custom due date.
 
+          tax_date: The date tax is calculated as of, when it should differ from the invoice date.
+              Only for customers whose tax provider accepts a tax date.
+
           will_auto_issue: When true, auto-issues the invoice on the invoice date. If the invoice date is
               today's date or earlier, the invoice will be issued upon creation. When false,
               the resulting invoice will require manual review to issue. Defaults to false.
@@ -1213,6 +1234,7 @@ class AsyncInvoices(AsyncAPIResource):
                     "memo": memo,
                     "metadata": metadata,
                     "net_terms": net_terms,
+                    "tax_date": tax_date,
                     "will_auto_issue": will_auto_issue,
                 },
                 invoice_create_params.InvoiceCreateParams,
@@ -1236,6 +1258,7 @@ class AsyncInvoices(AsyncAPIResource):
         invoice_date: Union[Union[str, date], Union[str, datetime], None] | Omit = omit,
         metadata: Optional[Dict[str, Optional[str]]] | Omit = omit,
         net_terms: Optional[int] | Omit = omit,
+        tax_date: Union[str, date, None] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -1275,6 +1298,10 @@ class AsyncInvoices(AsyncAPIResource):
               '0' here represents that the invoice is due on issue. Do not set this field if
               you want to set a custom due date.
 
+          tax_date: The date tax is calculated as of, when it should differ from the invoice date.
+              `null` clears it. Can only be modified on draft invoices whose tax provider
+              accepts a tax date.
+
           extra_headers: Send extra headers
 
           extra_query: Add additional query parameters to the request
@@ -1296,6 +1323,7 @@ class AsyncInvoices(AsyncAPIResource):
                     "invoice_date": invoice_date,
                     "metadata": metadata,
                     "net_terms": net_terms,
+                    "tax_date": tax_date,
                 },
                 invoice_update_params.InvoiceUpdateParams,
             ),
@@ -1372,9 +1400,11 @@ class AsyncInvoices(AsyncAPIResource):
               example, '7d' filters invoices due in the last 7 days, and '2m' filters those
               due in the last 2 months.
 
-          include_zero_quantity_line_items: Whether to return line items with a quantity of zero. When omitted, Orb returns
-              every line item. A line item that is grouped as part of a line item minimum is
-              always returned; an invoice-level minimum does not exempt it.
+          include_zero_quantity_line_items: Whether to return line items with a quantity of zero. When omitted, Orb follows
+              the account's invoice setting for hiding zero-quantity line items, and returns
+              every line item if that setting is off. A line item that is grouped as part of a
+              line item minimum is always returned; an invoice-level minimum does not exempt
+              it.
 
           limit: The number of items to fetch. Defaults to 20.
 
@@ -1493,9 +1523,11 @@ class AsyncInvoices(AsyncAPIResource):
         identifier.
 
         Args:
-          include_zero_quantity_line_items: Whether to return line items with a quantity of zero. When omitted, Orb returns
-              every line item. A line item that is grouped as part of a line item minimum is
-              always returned; an invoice-level minimum does not exempt it.
+          include_zero_quantity_line_items: Whether to return line items with a quantity of zero. When omitted, Orb follows
+              the account's invoice setting for hiding zero-quantity line items, and returns
+              every line item if that setting is off. A line item that is grouped as part of a
+              line item minimum is always returned; an invoice-level minimum does not exempt
+              it.
 
           extra_headers: Send extra headers
 
@@ -1540,9 +1572,11 @@ class AsyncInvoices(AsyncAPIResource):
         subscription.
 
         Args:
-          include_zero_quantity_line_items: Whether to return line items with a quantity of zero. When omitted, Orb returns
-              every line item. A line item that is grouped as part of a line item minimum is
-              always returned; an invoice-level minimum does not exempt it.
+          include_zero_quantity_line_items: Whether to return line items with a quantity of zero. When omitted, Orb follows
+              the account's invoice setting for hiding zero-quantity line items, and returns
+              every line item if that setting is off. A line item that is grouped as part of a
+              line item minimum is always returned; an invoice-level minimum does not exempt
+              it.
 
           extra_headers: Send extra headers
 

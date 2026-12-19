@@ -90,6 +90,12 @@ class InvoiceCreateParams(TypedDict, total=False):
     you want to set a custom due date.
     """
 
+    tax_date: Annotated[Union[str, date, None], PropertyInfo(format="iso8601")]
+    """The date tax is calculated as of, when it should differ from the invoice date.
+
+    Only for customers whose tax provider accepts a tax date.
+    """
+
     will_auto_issue: bool
     """When true, auto-issues the invoice on the invoice date.
 

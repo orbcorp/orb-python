@@ -44,3 +44,10 @@ class InvoiceUpdateParams(TypedDict, total=False):
     '0' here represents that the invoice is due on issue. Do not set this field if
     you want to set a custom due date.
     """
+
+    tax_date: Annotated[Union[str, date, None], PropertyInfo(format="iso8601")]
+    """The date tax is calculated as of, when it should differ from the invoice date.
+
+    `null` clears it. Can only be modified on draft invoices whose tax provider
+    accepts a tax date.
+    """
