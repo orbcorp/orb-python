@@ -1,5 +1,12 @@
 # Changelog
 
+## [4.113.0](https://github.com/orbcorp/orb-python/compare/v4.112.0...v4.113.0) (2026-12-20)
+
+
+### Features
+
+* **api:** api update ([e3cde4c](https://github.com/orbcorp/orb-python/commit/e3cde4c53c3e4ef3c9d77ea1f178dc8965e93fa1))
+
 ## [4.112.0](https://github.com/orbcorp/orb-python/compare/v4.111.0...v4.112.0) (2026-12-16)
 
 
