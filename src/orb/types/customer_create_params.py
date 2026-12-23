@@ -26,6 +26,7 @@ __all__ = [
     "TaxConfigurationNewNumeralConfiguration",
     "TaxConfigurationNewAnrokConfiguration",
     "TaxConfigurationNewStripeTaxConfiguration",
+    "TaxConfigurationNewTaxwireConfiguration",
 ]
 
 
@@ -430,6 +431,19 @@ class TaxConfigurationNewStripeTaxConfiguration(TypedDict, total=False):
     """
 
 
+class TaxConfigurationNewTaxwireConfiguration(TypedDict, total=False):
+    tax_exempt: Required[bool]
+
+    tax_provider: Required[Literal["taxwire"]]
+
+    automatic_tax_enabled: Optional[bool]
+    """Whether to automatically calculate tax for this customer.
+
+    When null, inherits from account-level setting. When true or false, overrides
+    the account setting.
+    """
+
+
 TaxConfiguration: TypeAlias = Union[
     NewAvalaraTaxConfigurationParam,
     NewTaxJarConfigurationParam,
@@ -437,4 +451,5 @@ TaxConfiguration: TypeAlias = Union[
     TaxConfigurationNewNumeralConfiguration,
     TaxConfigurationNewAnrokConfiguration,
     TaxConfigurationNewStripeTaxConfiguration,
+    TaxConfigurationNewTaxwireConfiguration,
 ]
