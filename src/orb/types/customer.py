@@ -48,9 +48,6 @@ class DefaultPaymentMethod(BaseModel):
     """
     A payment method represents a customer's stored payment instrument held with an external payment
     provider (such as Adyen or Stripe).
-
-    The serialization is intentionally minimal for now; provider-pulled details (e.g. card display
-    metadata) will be added over time.
     """
 
     id: str
@@ -454,9 +451,6 @@ class Customer(BaseModel):
     """
     A payment method represents a customer's stored payment instrument held with an
     external payment provider (such as Adyen or Stripe).
-
-    The serialization is intentionally minimal for now; provider-pulled details
-    (e.g. card display metadata) will be added over time.
     """
 
     invoicing_provider_configuration: Optional[InvoicingProviderConfiguration] = None
