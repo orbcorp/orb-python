@@ -1,5 +1,14 @@
 # Changelog
 
+## [4.114.0](https://github.com/orbcorp/orb-python/compare/v4.113.0...v4.114.0) (2026-12-24)
+
+
+### Features
+
+* **api:** add payment method create, list, and delete endpoints ([d7ca8b5](https://github.com/orbcorp/orb-python/commit/d7ca8b55e2aee2f4b900fd160adba854d6371d9d))
+* **api:** api update ([640d80e](https://github.com/orbcorp/orb-python/commit/640d80e83f6c5d8d7434731b6e6946d546981027))
+* **api:** api update ([5d87f3f](https://github.com/orbcorp/orb-python/commit/5d87f3f93ab1ac81641e762f52cbb6b188eaf750))
+
 ## [4.113.0](https://github.com/orbcorp/orb-python/compare/v4.112.0...v4.113.0) (2026-12-20)
 
 
