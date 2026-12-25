@@ -1,5 +1,12 @@
 # Changelog
 
+## [4.115.0](https://github.com/orbcorp/orb-python/compare/v4.114.0...v4.115.0) (2026-12-25)
+
+
+### Features
+
+* **api:** Add unlisted Taxwire tax integration page ([#3316](https://github.com/orbcorp/orb-python/issues/3316)) ([77bebf4](https://github.com/orbcorp/orb-python/commit/77bebf4d842496c7d41c40a4c2dcbbd47172c528))
+
 ## [4.114.0](https://github.com/orbcorp/orb-python/compare/v4.113.0...v4.114.0) (2026-12-24)
 
 
