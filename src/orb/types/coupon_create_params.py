@@ -38,5 +38,11 @@ class DiscountNewCouponAmountDiscount(TypedDict, total=False):
 
     discount_type: Required[Literal["amount"]]
 
+    currency: str
+    """An ISO 4217 currency string for the discount amount.
+
+    The coupon can only be redeemed on subscriptions invoiced in this currency.
+    """
+
 
 Discount: TypeAlias = Union[DiscountNewCouponPercentageDiscount, DiscountNewCouponAmountDiscount]

@@ -75,7 +75,7 @@ class TestItems:
                 }
             ],
             metadata={"foo": "string"},
-            name="name",
+            name="x",
         )
         assert_matches_type(Item, item, path=["response"])
 
@@ -282,7 +282,7 @@ class TestAsyncItems:
                 }
             ],
             metadata={"foo": "string"},
-            name="name",
+            name="x",
         )
         assert_matches_type(Item, item, path=["response"])
 

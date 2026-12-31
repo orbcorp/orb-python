@@ -29,6 +29,13 @@ class Coupon(BaseModel):
     non-null for archived coupons.
     """
 
+    currency: Optional[str] = None
+    """The currency or custom pricing unit of an amount discount coupon.
+
+    The coupon can only be redeemed on subscriptions invoiced in it. `null` for
+    percentage discount coupons.
+    """
+
     discount: Discount
 
     duration_in_months: Optional[int] = None
